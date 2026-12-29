@@ -105,7 +105,7 @@ export function createApp() {
   return app;
 }
 
-const isMain = process.argv[1] && process.argv[1].endsWith('index.ts');
+const isMain = !process.env.VERCEL && Boolean(process.argv[1] && process.argv[1].endsWith('index.ts'));
 if (isMain) {
   (async () => {
     const cfg = getConfig();
