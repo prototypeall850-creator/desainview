@@ -1,6 +1,3 @@
-// apps/api/src/vercel.ts
-import { handle } from "hono/vercel";
-
 // apps/api/src/index.ts
 import { existsSync as existsSync2, readFileSync as readFileSync3 } from "node:fs";
 import { join, extname, resolve as resolve3, sep } from "node:path";
@@ -3297,19 +3294,19 @@ if (isMain) {
 
 // apps/api/src/vercel.ts
 var app = createApp();
-var GET = handle(app);
-var POST = handle(app);
-var PUT = handle(app);
-var PATCH = handle(app);
-var DELETE = handle(app);
-var OPTIONS = handle(app);
-var vercel_default = handle(app);
+var GET = (req) => app.fetch(req);
+var POST = (req) => app.fetch(req);
+var PUT = (req) => app.fetch(req);
+var PATCH = (req) => app.fetch(req);
+var DELETE = (req) => app.fetch(req);
+var OPTIONS = (req) => app.fetch(req);
+var HEAD = (req) => app.fetch(req);
 export {
   DELETE,
   GET,
+  HEAD,
   OPTIONS,
   PATCH,
   POST,
-  PUT,
-  vercel_default as default
+  PUT
 };
