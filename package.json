@@ -10,7 +10,8 @@
   ],
   "scripts": {
     "dev": "concurrently -n api,web -c blue,cyan \"npm run dev --workspace=@desainview/api\" \"npm run dev --workspace=@desainview/web\"",
-    "build": "npm run build --workspace=@desainview/shared && npm run build --workspace=@desainview/api && npm run build --workspace=@desainview/web && node -e \"const fs=require('node:fs'); fs.rmSync('dist',{recursive:true,force:true}); fs.cpSync('apps/web/dist','dist',{recursive:true});\"",
+    "build:api-bundle": "esbuild apps/api/src/vercel.ts --bundle --platform=node --format=esm --target=node22 --outfile=api/index.mjs --external:pg --external:hono --external:hono/vercel --external:hono/cors --external:zod --external:fflate --external:@hono/node-server",
+    "build": "npm run build --workspace=@desainview/shared && npm run build --workspace=@desainview/api && npm run build:api-bundle && npm run build --workspace=@desainview/web && node -e \"const fs=require('node:fs'); fs.rmSync('dist',{recursive:true,force:true}); fs.cpSync('apps/web/dist','dist',{recursive:true});\"",
     "typecheck": "npm run typecheck --workspace=@desainview/shared && npm run typecheck --workspace=@desainview/api && npm run typecheck --workspace=@desainview/web",
     "db:migrate": "npm run db:migrate --workspace=@desainview/api",
     "test": "npm run test --workspace=@desainview/api"

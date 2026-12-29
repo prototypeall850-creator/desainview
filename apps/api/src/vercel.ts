@@ -1,5 +1,5 @@
 import { handle } from 'hono/vercel';
-import { createApp } from '../apps/api/src/index.js';
+import { createApp } from './index.js';
 
 const app = createApp();
 
