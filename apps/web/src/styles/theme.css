@@ -1,0 +1,678 @@
+/* =====================================================================
+   Clearday Design System (DESIGN.md) for DesainView
+   Bright, calm, exact: near-white ground, one cobalt blue, Figtree + Inter.
+   ===================================================================== */
+
+:root {
+  /* Core Palette */
+  --cd-primary: #1257E3;
+  --cd-primary-hover: #0E46BD;
+  --cd-primary-pressed: #0B3A9E;
+  --cd-on-primary: #FFFFFF;
+
+  --cd-surface: #FCFCFE;
+  --cd-surface-card: #FFFFFF;
+  --cd-surface-tray: #EEF2F8;
+  --cd-tint: #DCEBFD;
+  --cd-on-surface: #0B1220;
+  --cd-on-surface-variant: #5A6475;
+
+  /* Sky Panel */
+  --cd-sky-top: #1552C8;
+  --cd-sky: #1B63D6;
+  --cd-sky-low: #4A90EA;
+  --cd-on-sky: #FFFFFF;
+  --cd-on-sky-variant: #EDF4FF;
+  --cd-sky-glass: rgba(11, 18, 32, 0.16);
+
+  /* Ink Pill */
+  --cd-inverse: #0B1220;
+  --cd-inverse-hover: #1B2740;
+  --cd-on-inverse: #FFFFFF;
+
+  /* Glass, Borders & Shadows */
+  --cd-glass-rim: rgba(255, 255, 255, 0.28);
+  --cd-halo: rgba(255, 255, 255, 0.36);
+  --cd-scrim-sky: rgba(21, 82, 200, 0.72);
+  --cd-scrim: rgba(11, 18, 32, 0.48);
+  --cd-hairline: rgba(11, 18, 32, 0.08);
+  --cd-hairline-strong: rgba(11, 18, 32, 0.16);
+  --cd-hairline-on-sky: rgba(255, 255, 255, 0.32);
+  --cd-outline: #7C8799;
+  --cd-shadow: rgba(18, 52, 120, 0.14);
+  --cd-glass-edge: rgba(18, 52, 120, 0.10);
+  --cd-header-glass: rgba(255, 255, 255, 0.76);
+  --cd-nav-glass: rgba(255, 255, 255, 0.12);
+  --cd-glow: rgba(18, 87, 227, 0.32);
+
+  /* Status */
+  --cd-success: #176B39;
+  --cd-success-container: #DFF5E4;
+  --cd-error: #C5221F;
+  --cd-error-container: #FDE7E5;
+
+  /* Typography */
+  --font-display: "Figtree", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-cd: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Backward-compatible semantic aliases */
+  --bg: var(--cd-surface);
+  --bg-deep: var(--cd-surface-tray);
+  --card: var(--cd-surface-card);
+  --card-elev: var(--cd-surface-card);
+  --muted: var(--cd-surface-tray);
+  --border: var(--cd-hairline);
+  --primary: var(--cd-primary);
+  --primary-hover: var(--cd-primary-hover);
+  --primary-soft: var(--cd-tint);
+  --text: var(--cd-on-surface);
+  --text-muted: var(--cd-on-surface-variant);
+  --text-dim: #7C8799;
+  --success: var(--cd-success);
+  --warning: #92400E;
+  --danger: var(--cd-error);
+  --font-sans: var(--font-body);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--cd-surface);
+  color: var(--cd-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+.cd-tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Blueprint grid backdrop for light sections */
+.cd-blueprint-bg {
+  background-color: var(--cd-surface);
+  background-image:
+    linear-gradient(to right, rgba(11, 18, 32, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 32, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.cd-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .cd-container { padding-inline: 32px; }
+}
+
+/* Signature 1: Full-bleed Sky Panel with arched bottom edge */
+.cd-sky-panel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--cd-sky-top) 0%, var(--cd-sky) 58%, var(--cd-sky-low) 100%);
+  color: var(--cd-on-sky);
+  padding-top: 96px;
+  padding-bottom: 112px;
+  -webkit-mask-image: radial-gradient(ellipse 118% 100% at 50% 0%, #000 99%, transparent 100%);
+  mask-image: radial-gradient(ellipse 118% 100% at 50% 0%, #000 99%, transparent 100%);
+}
+@media (max-width: 1023px) {
+  .cd-sky-panel {
+    padding-top: 84px;
+    padding-bottom: 64px;
+    -webkit-mask-image: radial-gradient(ellipse 136% 100% at 50% 0%, #000 99%, transparent 100%);
+    mask-image: radial-gradient(ellipse 136% 100% at 50% 0%, #000 99%, transparent 100%);
+  }
+}
+@media (max-width: 767px) {
+  .cd-sky-panel {
+    -webkit-mask-image: radial-gradient(ellipse 168% 100% at 50% 0%, #000 99%, transparent 100%);
+    mask-image: radial-gradient(ellipse 168% 100% at 50% 0%, #000 99%, transparent 100%);
+  }
+}
+
+.cd-sky-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cd-sky-ray {
+  position: absolute;
+  top: -80px;
+  width: 240px;
+  height: 115%;
+  filter: blur(12px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 55%, transparent 92%);
+  animation: cdRayBreathe 8.6s ease-in-out infinite alternate;
+}
+.cd-sky-ray.left { left: 6%; transform: rotate(24deg); }
+.cd-sky-ray.right { right: 6%; transform: rotate(-24deg); animation-duration: 9.4s; }
+@keyframes cdRayBreathe {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+.cd-sky-halo {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%);
+  width: min(1100px, 120vw);
+  height: 360px;
+  background: radial-gradient(ellipse at center, var(--cd-halo) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Signature 3: Pill Label */
+.cd-pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 6px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--cd-surface-tray);
+  color: var(--cd-on-surface);
+}
+.cd-pill-label .cd-pill-disc {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  background: var(--cd-primary);
+  color: var(--cd-on-primary);
+}
+.cd-pill-label.on-sky {
+  background: var(--cd-sky-glass);
+  color: var(--cd-on-sky);
+}
+.cd-pill-label.on-sky .cd-pill-disc {
+  background: var(--cd-surface-card);
+  color: var(--cd-primary);
+}
+
+/* Signature 4: Two-tone headline */
+.cd-display {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 2.286vw + 27.09px, 60px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+.cd-headline {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 1.143vw + 23.54px, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin: 0;
+}
+.cd-two-tone .accent {
+  color: var(--cd-primary);
+  white-space: nowrap;
+}
+
+/* Brand Ring mark */
+.cd-ring {
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+  background: conic-gradient(from 0deg, var(--cd-tint), var(--cd-primary));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+}
+.cd-ring.on-sky {
+  background: conic-gradient(from 0deg, rgba(255,255,255,0.42), #FFFFFF);
+}
+.cd-ring.spin {
+  animation: cdSpin 12s linear infinite;
+}
+@keyframes cdSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating Glass Header */
+.cd-header-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
+  pointer-events: none;
+  transition: padding 320ms var(--ease-cd);
+}
+.cd-header-inner {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 1200px;
+  height: 60px;
+  padding: 0 8px 0 20px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 320ms var(--ease-cd);
+}
+.cd-header-inner.on-sky {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--cd-on-sky);
+}
+.cd-header-inner.floating {
+  max-width: 1120px;
+  height: 64px;
+  background: var(--cd-header-glass);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(11, 18, 32, 0.06);
+  box-shadow: 0 14px 36px -18px rgba(18, 52, 120, 0.24), inset 0 1px 0 rgba(255,255,255,0.7);
+  color: var(--cd-on-surface);
+}
+.cd-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.cd-nav-group.on-sky {
+  background: var(--cd-nav-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+@media (max-width: 767px) {
+  .cd-nav-group {
+    display: none !important;
+  }
+}
+
+/* Signature 5: Glass-rimmed showpiece card on Sky Panel */
+.cd-glass-rim {
+  padding: 8px;
+  border-radius: var(--r-xl);
+  background: var(--cd-glass-rim);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--cd-hairline-on-sky);
+  box-shadow: 0 24px 48px -16px var(--cd-shadow), 0 0 0 1px var(--cd-glass-edge);
+}
+.cd-glass-face {
+  background: var(--cd-surface-card);
+  color: var(--cd-on-surface);
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(11, 18, 32, 0.06);
+  overflow: hidden;
+}
+
+/* Signature 5: Tray Card on light surfaces */
+.cd-tray-card {
+  padding: 8px;
+  border-radius: var(--r-xl);
+  background: var(--cd-surface-tray);
+  border: 1px solid transparent;
+  transition: border-color 160ms var(--ease-cd);
+}
+.cd-tray-face {
+  height: 100%;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--cd-surface-card);
+  border: 1px solid var(--cd-hairline);
+  transition: border-color 160ms var(--ease-cd), background 160ms var(--ease-cd);
+}
+.cd-tray-face.with-wash {
+  background: linear-gradient(0deg, rgba(220, 235, 253, 0.55) 0%, #FFFFFF 45%);
+}
+.cd-tray-card:hover .cd-tray-face {
+  border-color: var(--cd-hairline-strong);
+}
+
+/* Buttons (Clearday pill buttons, >=44px touch targets) */
+.dv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--cd-hairline-strong);
+  background: var(--cd-surface-card);
+  color: var(--cd-on-surface);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms var(--ease-cd), border-color 160ms var(--ease-cd), transform 120ms var(--ease-cd);
+}
+.dv-btn:hover:not(:disabled) {
+  background: var(--cd-surface-tray);
+  border-color: rgba(11, 18, 32, 0.24);
+}
+.dv-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.dv-btn:disabled {
+  background: var(--cd-surface-tray);
+  color: var(--cd-on-surface-variant);
+  border-color: transparent;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.dv-btn:focus-visible {
+  outline: 2px solid var(--cd-primary);
+  outline-offset: 2px;
+}
+
+.dv-btn-primary {
+  background: var(--cd-primary);
+  border-color: var(--cd-primary);
+  color: var(--cd-on-primary);
+  box-shadow: 0 12px 24px -6px var(--cd-glow);
+}
+.dv-btn-primary:hover:not(:disabled) {
+  background: var(--cd-primary-hover);
+  border-color: var(--cd-primary-hover);
+}
+.dv-btn-primary:active:not(:disabled) {
+  background: var(--cd-primary-pressed);
+}
+
+.dv-btn-ink {
+  background: var(--cd-inverse);
+  border-color: var(--cd-inverse);
+  color: var(--cd-on-inverse);
+  min-height: 48px;
+  padding: 0 8px 0 22px;
+}
+.dv-btn-ink:hover:not(:disabled) {
+  background: var(--cd-inverse-hover);
+  border-color: var(--cd-inverse-hover);
+}
+.dv-btn-arrow-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--cd-on-surface);
+  display: grid;
+  place-items: center;
+  transition: transform 160ms var(--ease-cd);
+}
+.dv-btn-ink:hover .dv-btn-arrow-disc,
+.dv-btn-primary:hover .dv-btn-arrow-disc {
+  transform: translateX(2px);
+}
+
+.dv-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--cd-on-surface-variant);
+}
+.dv-btn-ghost:hover:not(:disabled) {
+  background: var(--cd-surface-tray);
+  color: var(--cd-on-surface);
+}
+
+/* Segmented Control (52px pill track) */
+.cd-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--cd-surface-tray);
+}
+.cd-segmented button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cd-on-surface-variant);
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 240ms var(--ease-cd);
+}
+.cd-segmented button[data-active='true'] {
+  background: var(--cd-surface-card);
+  color: var(--cd-on-surface);
+  border-color: var(--cd-hairline);
+  box-shadow: 0 2px 6px rgba(11, 18, 32, 0.05);
+}
+
+/* Pills & Status Chips */
+.dv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--cd-surface-tray);
+  color: var(--cd-on-surface-variant);
+  border: 1px solid var(--cd-hairline);
+}
+.dv-pill-accent {
+  background: var(--cd-tint);
+  border-color: rgba(18, 87, 227, 0.16);
+  color: var(--cd-primary);
+}
+.dv-pill-success {
+  background: var(--cd-success-container);
+  border-color: rgba(23, 107, 57, 0.16);
+  color: var(--cd-success);
+}
+.dv-pill-error {
+  background: var(--cd-error-container);
+  border-color: rgba(197, 34, 31, 0.18);
+  color: var(--cd-error);
+}
+
+/* Flat Dashboard Card */
+.dv-card {
+  background: var(--cd-surface-card);
+  border: 1px solid var(--cd-hairline);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  color: var(--cd-on-surface);
+}
+
+/* Modals */
+.dv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--cd-scrim);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.dv-modal {
+  width: min(860px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--cd-surface-card);
+  border: 1px solid var(--cd-hairline);
+  border-radius: var(--r-xl);
+  padding: 26px;
+  box-shadow: 0 24px 48px -16px var(--cd-shadow);
+}
+
+/* Workspace Split Pane */
+.dv-workspace {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  height: calc(100vh - 80px);
+  margin-top: 80px;
+  border-top: 1px solid var(--cd-hairline);
+  background: var(--cd-surface);
+}
+.dv-mobile-switch {
+  display: none;
+  margin-top: 76px;
+  padding: 8px 14px;
+  gap: 8px;
+  border-bottom: 1px solid var(--cd-hairline);
+  background: var(--cd-surface-card);
+}
+@media (max-width: 1023px) {
+  .dv-workspace {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+    height: auto;
+    min-height: calc(100vh - 130px);
+  }
+  .dv-mobile-switch {
+    display: flex;
+  }
+  .dv-hide-mobile {
+    display: none !important;
+  }
+}
+
+.dv-dot-canvas {
+  background-color: var(--cd-surface);
+  background-image:
+    linear-gradient(to right, rgba(11, 18, 32, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 32, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Closing Sky Card */
+.cd-closing-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: linear-gradient(160deg, var(--cd-sky-top) 0%, var(--cd-sky) 100%);
+  color: var(--cd-on-sky);
+  padding: 72px 32px;
+  text-align: center;
+}
+
+/* Footer sky wordmark */
+.cd-footer-wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  font-size: clamp(56px, 19vw, 240px);
+  text-align: center;
+  user-select: none;
+  background: linear-gradient(180deg, var(--cd-sky-top) 0%, var(--cd-sky) 55%, var(--cd-sky-low) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: -0.14em;
+  overflow: hidden;
+}
+
+/* Light-mode Markdown typography */
+.dv-markdown {
+  line-height: 1.65;
+  color: var(--cd-on-surface);
+}
+.dv-markdown h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-top: 0;
+  color: var(--cd-on-surface);
+}
+.dv-markdown h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 28px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cd-hairline);
+  color: var(--cd-on-surface);
+}
+.dv-markdown h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 18px;
+  color: var(--cd-primary);
+}
+.dv-markdown p, .dv-markdown li {
+  color: #334155;
+}
+.dv-markdown code {
+  background: var(--cd-surface-tray);
+  color: var(--cd-on-surface);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.dv-markdown pre {
+  background: #F4F7FB;
+  border: 1px solid var(--cd-hairline);
+  border-radius: var(--r-md);
+  padding: 14px;
+  overflow-x: auto;
+}
+.dv-markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.spin {
+  animation: cdSpin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-sky-ray, .cd-ring.spin { animation: none; }
+}

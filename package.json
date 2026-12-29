@@ -1,0 +1,22 @@
+{
+  "name": "desainview",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,cyan \"npm run dev --workspace=@desainview/api\" \"npm run dev --workspace=@desainview/web\"",
+    "build": "npm run build --workspace=@desainview/shared && npm run build --workspace=@desainview/api && npm run build --workspace=@desainview/web",
+    "typecheck": "npm run typecheck --workspace=@desainview/shared && npm run typecheck --workspace=@desainview/api && npm run typecheck --workspace=@desainview/web",
+    "db:migrate": "npm run db:migrate --workspace=@desainview/api",
+    "test": "npm run test --workspace=@desainview/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}
